@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<script>
+
+async function askAI(question){
+
+const response = await fetch("https://api.openai.com/v1/chat/completions",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"Authorization":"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"
+},
+
+body:JSON.stringify({
+
+model:"gpt-4-mini",
+
+messages:[
+{role:"system",content:"You are assistant for AV Software Technologies training institute."},
+{role:"user",content:question}
+]
+
+})
+
+});
+
+const data = await response.json();
+
+return data.choices[0].message.content;
+
+}
+
+</script>
+</html>

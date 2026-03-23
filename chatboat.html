@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AV Software Technologies AI Chatbot</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- WhatsApp Icon Library -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+font-family: Arial;
+}
+
+/* Chat Button */
+
+#chatButton{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#ff6f00;
+color:#410ed9;
+padding:15px;
+border-radius:50%;
+cursor:pointer;
+font-size:20px;
+box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Chat Container */
+
+#chatContainer{
+display:none;
+position:fixed;
+bottom:80px;
+right:20px;
+width:320px;
+background:white;
+border:1px solid #ccc;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Header */
+
+#chatHeader{
+background:#007bff;
+color:white;
+padding:12px;
+border-radius:10px 10px 0 0;
+font-weight:bold;
+}
+
+/* Messages */
+
+#messages{
+height:300px;
+overflow-y:auto;
+padding:10px;
+background:#f9f9f9;
+}
+
+/* Input */
+
+#chatInput{
+display:flex;
+border-top:1px solid #ccc;
+}
+
+#chatInput input{
+flex:1;
+padding:10px;
+border:none;
+outline:none;
+}
+
+#chatInput button{
+padding:10px 15px;
+background:#007bff;
+color:rgb(245, 9, 9);
+border:none;
+cursor:pointer;
+}
+
+.user{
+text-align:right;
+color:blue;
+margin:6px;
+}
+
+.bot{
+text-align:left;
+color:green;
+margin:6px;
+}
+
+/* WhatsApp Button */
+
+#whatsappButton{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#25D366;
+color:white;
+font-size:26px;
+padding:14px 16px;
+border-radius:50%;
+text-decoration:none;
+box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Chat Button -->
+
+<div id="chatButton" onclick="toggleChat()">💬</div>
+
+<!-- Chat Window -->
+
+<div id="chatContainer">
+
+<div id="chatHeader">
+AV Software Technologies Assistant
+</div>
+
+<div id="messages"></div>
+
+<div id="chatInput">
+<input type="text" id="userInput" placeholder="Ask about courses...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<!-- WhatsApp Button -->
+
+<a id="whatsappButton"
+href="https://wa.me/919989596315"
+target="_blank">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+
+function toggleChat(){
+
+let chat=document.getElementById("chatContainer");
+
+if(chat.style.display==="block")
+chat.style.display="none";
+else
+chat.style.display="block";
+
+}
+
+function sendMessage(){
+
+let input=document.getElementById("userInput").value;
+let messages=document.getElementById("messages");
+
+if(input=="") return;
+
+messages.innerHTML += "<div class='user'>"+input+"</div>";
+
+let response=getBotResponse(input);
+
+setTimeout(()=>{
+messages.innerHTML += "<div class='bot'>"+response+"</div>";
+messages.scrollTop=messages.scrollHeight;
+},500);
+
+document.getElementById("userInput").value="";
+
+}
+
+function getBotResponse(input){
+
+input=input.toLowerCase();
+
+if(input.includes("course"))
+return "AV Software Technologies offers courses in Python, Java, Web Development, Artificial Intelligence, Data Science, Networking (CCNA), and MS Office.";
+
+else if(input.includes("python"))
+return "Our Python course covers basics, OOP concepts, projects, and real-time applications.";
+
+else if(input.includes("ai"))
+return "We provide Artificial Intelligence and Machine Learning training with practical projects.";
+
+else if(input.includes("duration"))
+return "Course duration usually ranges from 1 to 3 months depending on the course.";
+
+else if(input.includes("fees"))
+return "Fees vary depending on the course. Please contact our office for exact details.";
+
+else if(input.includes("certificate"))
+return "Yes, AV Software Technologies provides course completion certificates.";
+
+else if(input.includes("contact"))
+return "You can contact AV Software Technologies through our website or WhatsApp.";
+
+else if(input.includes("location"))
+return "AV Software Technologies training institute is located in India. Please contact us for the exact address.";
+
+else if(input.includes("hello") || input.includes("hi"))
+return "Hello 👋 Welcome to AV Software Technologies. How can I help you today?";
+
+else
+return "Please ask about courses, fees, training, or contact information.";
+
+}
+
+</script>
+
+</body>
+</html>

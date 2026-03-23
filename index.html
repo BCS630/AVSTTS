@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AVST Troures and Travels</title>
+    
+   
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- WhatsApp Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+   
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f7fb;
+            color:#333;
+        }
+
+        /* Navbar */
+        nav{
+            background:#0a3d62;
+            padding:15px 50px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav h1{
+            color:#fff;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+        }
+
+        nav ul li{
+            margin-left:20px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:#fff;
+            font-weight:bold;
+        }
+
+        nav ul li a:hover{
+            color:#f39c12;
+        }
+
+        /* Slider */
+        .slider{
+            position:relative;
+            width:100%;
+            height:80vh;
+            overflow:hidden;
+        }
+
+        .slides{
+            display:flex;
+            width:300%;
+            animation: slide 15s infinite;
+        }
+
+        .slides img{
+            width:100%;
+            height:80vh;
+            object-fit:cover;
+        }
+
+        @keyframes slide{
+            0%{margin-left:0;}
+            30%{margin-left:0;}
+            35%{margin-left:-100%;}
+            65%{margin-left:-100%;}
+            70%{margin-left:-200%;}
+            100%{margin-left:-200%;}
+        }
+
+        .slider-text{
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            color:#fff;
+            text-align:center;
+        }
+
+        .slider-text h2{
+            font-size:45px;
+        }
+
+        .slider-text p{
+            font-size:20px;
+            margin:10px 0;
+        }
+
+        .btn{
+            background:#f39c12;
+            padding:12px 25px;
+            color:#fff;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .btn:hover{
+            background:#e67e22;
+        }
+
+        /* Section */
+        section{
+            padding:60px 50px;
+            text-align:center;
+        }
+
+        section h2{
+            margin-bottom:30px;
+            color:#0a3d62;
+        }
+
+        /* Packages */
+        .packages{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            background:#fff;
+            width:300px;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 4px 8px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            border-radius:10px;
+        }
+
+        .card h3{
+            margin:15px 0;
+        }
+
+        /* Contact */
+        .contact{
+            background:#0a3d62;
+            color:#fff;
+        }
+
+        .contact form{
+            max-width:500px;
+            margin:auto;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .contact input, .contact textarea{
+            margin:10px 0;
+            padding:10px;
+            border:none;
+            border-radius:5px;
+        }
+
+        .contact button{
+            background:#f39c12;
+            border:none;
+            padding:12px;
+            color:#fff;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+
+
+      /* Package  start*/
+        /* Andaman Package Section */
+.andaman-section {
+    background:#ffffff;
+    padding:60px 20px;
+}
+
+.andaman-section h2{
+    text-align:center;
+    color:#0a3d62;
+    margin-bottom:30px;
+}
+
+.package-container{
+    max-width:1000px;
+    margin:auto;
+    margin-top:40px;
+}
+
+.package-container h3{
+    color:#f39c12;
+    margin-bottom:15px;
+}
+
+.package-container p{
+    background:#f4f7fb;
+    padding:15px;
+    border-left:5px solid #0a3d62;
+    margin-bottom:15px;
+    border-radius:5px;
+}
+
+/* Table Styling */
+.package-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.package-table th{
+    background:#0a3d62;
+    color:#fff;
+    padding:12px;
+}
+
+.package-table td{
+    padding:10px;
+    text-align:center;
+}
+
+.package-table tr:nth-child(even){
+    background:#f4f7fb;
+}
+
+/* Book Button */
+.book-btn{
+    background:#f39c12;
+    color:#fff;
+    padding:12px 30px;
+    text-decoration:none;
+    border-radius:5px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.book-btn:hover{
+    background:#e67e22;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .package-table th, .package-table td{
+        font-size:14px;
+        padding:8px;
+    }
+}
+ .hero-btnsyllabus{
+    display: inline-block;
+    text-decoration: none;   
+    color: rgba(6, 46, 248, 0.95);    
+    border: 1px solid rgb(41, 5, 244); 
+    padding: 12px 34px;
+    font-size: 13px;
+    background: transparent;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5%;
+}
+.hero-btnsyllabus:hover{
+    /*border: 1px solid #f44336;
+    background: #f44336;   */
+    border: 1px solid #0a84c1;
+    background: #0a84c1; 
+    transition: 1s;
+}
+      /* Package  end*/
+
+        /* Chat Button */
+
+/* Chat Button */
+
+#chatButton{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#0fe90f;
+color:rgb(248, 14, 14);
+padding:15px;
+border-radius:50%;
+cursor:pointer;
+font-size:20px;
+box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Chat Container */
+
+#chatContainer{
+display:none;
+position:fixed;
+bottom:80px;
+right:20px;
+width:320px;
+background:white;
+border:1px solid #ccc;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Header */
+
+#chatHeader{
+background:#007bff;
+color:white;
+padding:12px;
+border-radius:10px 10px 0 0;
+font-weight:bold;
+}
+
+/* Messages */
+
+#messages{
+height:300px;
+overflow-y:auto;
+padding:10px;
+background:#f9f9f9;
+}
+
+/* Input */
+
+#chatInput{
+display:flex;
+border-top:1px solid #ccc;
+}
+
+#chatInput input{
+flex:1;
+padding:10px;
+border:none;
+outline:none;
+}
+
+#chatInput button{
+padding:10px 15px;
+background:#007bff;
+color:hwb(0 97% 2%);
+border:none;
+cursor:pointer;
+}
+
+.user{
+text-align:right;
+color:blue;
+margin:6px;
+}
+
+.bot{
+text-align:left;
+color:green;
+margin:6px;
+}
+
+/* WhatsApp Button */
+
+#whatsappButton{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#25D366;
+color:white;
+font-size:26px;
+padding:14px 16px;
+border-radius:50%;
+text-decoration:none;
+box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+
+footer{
+            background:#082b45;
+            color:#fff;
+            text-align:center;
+            padding:15px;
+}
+
+@media(max-width:768px){
+            .slider-text h2{
+                font-size:28px;
+            }
+        }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h1>AVST Troures & Travels</h1>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="itinerary.html">Itinerary</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Image Slider -->
+<div class="slider">
+    <div class="slides">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da">
+        <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2">
+      <!--  <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Front_View_of_Cellular_Jail%2C_Port_Blair.jpg">
+        <img src="https://andamanprernatour.com/wp-content/uploads/2022/08/Havelock-Island.jpg">
+        <img src="https://www.andamanislands.com/uploads/andamanislands/package/main/60d7af437cd65186_andaman-island-travels-neilisland.jpg">
+        <img src="https://www.shutterstock.com/image-photo/sunset-chidiyatapu-point-andaman-nicobar-260nw-1723762930.jpg"> -->
+    </div>
+
+    <div class="slider-text">
+        <h2>Explore the World with AVST</h2>
+        <p>Your Journey Begins Here</p>
+        <a href="#" class="btn">View Packages</a>
+    </div>
+</div>
+
+<!-- Packages Section -->
+<section id="packages" >
+    <h2>Popular Tour Packages</h2>
+    <div class="packages">
+        <div class="card">
+           <!-- <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad"> -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Front_View_of_Cellular_Jail%2C_Port_Blair.JPG">
+            <h3>5 Days & 4 Nights Trip</h3>
+            <p>Price</p> 
+            <p><strong>₹9,999</strong></p> 
+            <a href="4days5nights.html" class="hero-btnsyllabus">More Details </a>
+        </div>
+
+        <div class="card">
+            <!-- <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da">-->
+           
+            <img src="https://andamanprernatour.com/wp-content/uploads/2022/08/Havelock-Island.jpg">
+            <h3>6 Days & 5 Nights</h3>
+            <p>Price</p>
+            <p><strong>₹12,999</strong></p>
+             <a href="5Days6Nights.html" class="hero-btnsyllabus">More Details </a>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2"> 
+            
+            <h3>7 Days & 6 Nights</h3>
+            <p>Price</p>
+            <p><strong>₹18,999</strong></p>
+             <a href="6Days7Nights.html" class="hero-btnsyllabus">More Details </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea rows="4" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+<!-- Chat Button -->
+
+<div id="chatButton" onclick="toggleChat()">💬</div>
+<!-- Chat Window -->
+
+<div id="chatContainer">
+
+<div id="chatHeader">
+AV Software Technologies Assistant
+</div>
+
+<div id="messages"></div>
+
+<div id="chatInput">
+<input type="text" id="userInput" placeholder="Ask about courses...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<!-- WhatsApp Button -->
+
+<a id="whatsappButton"
+href="https://wa.me/919989596315"
+target="_blank">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+
+function toggleChat(){
+
+let chat=document.getElementById("chatContainer");
+
+if(chat.style.display==="block")
+chat.style.display="none";
+else
+chat.style.display="block";
+
+}
+
+function sendMessage(){
+
+let input=document.getElementById("userInput").value;
+let messages=document.getElementById("messages");
+
+if(input=="") return;
+
+messages.innerHTML += "<div class='user'>"+input+"</div>";
+
+let response=getBotResponse(input);
+
+setTimeout(()=>{
+messages.innerHTML += "<div class='bot'>"+response+"</div>";
+messages.scrollTop=messages.scrollHeight;
+},500);
+
+document.getElementById("userInput").value="";
+
+}
+
+function getBotResponse(input){
+
+input=input.toLowerCase();
+
+if(input.includes("course"))
+return "AV Software Technologies offers courses in Python, Java, Web Development, Artificial Intelligence, Data Science, Networking (CCNA), and MS Office.";
+
+else if(input.includes("python"))
+return "Our Python course covers basics, OOP concepts, projects, and real-time applications.";
+
+else if(input.includes("ai"))
+return "We provide Artificial Intelligence and Machine Learning training with practical projects.";
+
+else if(input.includes("duration"))
+return "Course duration usually ranges from 1 to 3 months depending on the course.";
+
+else if(input.includes("fees"))
+return "Fees vary depending on the course. Please contact our office for exact details.";
+
+else if(input.includes("certificate"))
+return "Yes, AV Software Technologies provides course completion certificates.";
+
+else if(input.includes("contact"))
+return "You can contact AV Software Technologies through our website or WhatsApp or 9474217270.";
+
+else if(input.includes("location"))
+return "AV Software Technologies training institute is located in India. Please contact us for the exact address.";
+
+else if(input.includes("hello") || input.includes("hi"))
+return "Hello 👋 Welcome to AV Software Technologies. How can I help you today?";
+
+else
+return "Please ask about courses, fees, training, or contact information.";
+
+}
+
+</script>
+
+<footer>
+    © 2026 AV Software Technologies | All Rights Reserved
+</footer>
+
+</body>
+</html>
